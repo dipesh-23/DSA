@@ -1,22 +1,22 @@
 class Solution {
 
-    public static boolean check(int i , int j , String s,int[][] dp){
+    // public static boolean check(int i , int j , String s,int[][] dp){
 
-        if(i>=j){
-            dp[i][j] = 1;
-            return true;
-        }
+    //     if(i>=j){
+    //         dp[i][j] = 1;
+    //         return true;
+    //     }
 
-        if(dp[i][j] != -1){
-            return true;
-        }
+    //     if(dp[i][j] != -1){
+    //         return true;
+    //     }
 
-        if(s.charAt(i) == s.charAt(j)){
-            return check(i+1,j-1,s,dp);
-        }
+    //     if(s.charAt(i) == s.charAt(j)){
+    //         return check(i+1,j-1,s,dp);
+    //     }
 
-        return false;
-    }
+    //     return false;
+    // }
 
     public int countSubstrings(String s) {
         
@@ -28,10 +28,23 @@ class Solution {
             Arrays.fill(dp[i],-1);
         }
 
+        for(int l=1; l<=n; l++){
+            for(int i=0; i+l-1<n; i++){
+                int j = i+l-1;
 
-        for(int i=0; i<n; i++){
-            for(int j=i; j<n; j++){
-                if(check(i,j,s,dp)== true){
+                if(i == j){
+                    dp[i][j] = 1;
+                }else if(i+1 == j){
+                    if(s.charAt(i) == s.charAt(j)){
+                        dp[i][j] = 1;
+                    }
+                }else{
+                    if(dp[i+1][j-1] == 1 && (s.charAt(i) == s.charAt(j))){
+                        dp[i][j] = 1;
+                    }
+                }
+
+                if(dp[i][j] == 1){
                     cnt++;
                 }
             }
