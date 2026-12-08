@@ -1,36 +1,31 @@
 class Solution {
 
-    public static int solve(String s, int i , int j ,int[][] t){
+    public static int solve(int i, int j, String s,int[][] dp){
 
-        if( i > j) return 0;
+        if(i>j) return 0;
 
-        if(i==j){
-            return 1;
+        if(i==j) return 1;
+
+        if(dp[i][j] != -1){
+            return dp[i][j];
         }
-
-        if(t[i][j] != -1){
-            return t[i][j];
-        }
-
 
         if(s.charAt(i) == s.charAt(j)){
-            return t[i][j] = (2+ solve(s,i+1,j-1,t));
-        }else{
-            return t[i][j] = Math.max(solve(s,i+1,j,t),solve(s,i,j-1,t));
+            return dp[i][j] = 2+solve(i+1,j-1,s,dp);
         }
+
+        return dp[i][j] = Math.max(solve(i,j-1,s,dp),solve(i+1,j,s,dp));
     }
-
-
     public int longestPalindromeSubseq(String s) {
-        
+
         int n = s.length();
+        int[][] dp = new int[n][n];
 
-        int[][] t = new int[n][n];
+        for(int i=0;i<n; i++){
+            Arrays.fill(dp[i],-1);
+        }        
 
-        for(int i=0; i<n; i++){
-            Arrays.fill(t[i],-1);
-        }
-
-        return solve(s,0,n-1,t);
+        return solve(0,n-1,s,dp);
+        
     }
 }
